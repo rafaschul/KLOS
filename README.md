@@ -1,25 +1,25 @@
-# KŁOS — Poland Machine Banking Dashboard
+# KŁOS — Polski Dashboard Bankowości Maszynowej
 
-Interactive strategy dashboard in KŁOS look & feel for the Polish machine-banking market.
+Interaktywny dashboard strategiczny w stylu KŁOS dla polskiego rynku bankowości maszynowej.
 
-## Includes
-- Market split:
-  - Bank-Integrated machine systems
-  - Machine-Native banking rails
-- Expanded income streams with ROI logic
-- ROI toggle (€100 / €1,000)
-- Segment filter
-- Interactive revenue timeline (Mar 2026 → Dec 2026)
-- Click-to-toggle stream visibility (color + revenue impact)
+## Zawiera
+- Podział rynku:
+  - Systemy maszynowe zintegrowane z bankiem
+  - Natywne maszynowo szyny bankowe
+- Rozbudowane strumienie przychodów z logiką ROI
+- Przełącznik ROI (€100 / €1.000)
+- Filtr segmentów
+- Interaktywna oś przychodów (marzec 2026 → grudzień 2026)
+- Klikalne włączanie/wyłączanie strumieni (kolor + wpływ na przychody)
 
-## Run
+## Uruchomienie
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open: http://localhost:3000
+Otwórz: http://localhost:3000
 
 ## Build
 
@@ -28,5 +28,5 @@ npm run build
 npm run start
 ```
 
-## Note
-Current numbers are planning assumptions and should be connected to live CRM/finance data for production use.
+## Uwaga
+Obecne wartości są założeniami planistycznymi i powinny zostać podłączone do danych live z CRM/finansów w środowisku produkcyjnym.

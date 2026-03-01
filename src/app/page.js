@@ -6,7 +6,7 @@ const months = ['Mar 26', 'Apr 26', 'May 26', 'Jun 26', 'Jul 26', 'Aug 26', 'Sep
 
 const snapshot = {
   asOf: '2026-03-01',
-  note: 'Poland market view for machine-banking systems (agents + autonomous workflows in banking rails).',
+  note: 'Widok rynku polskiego dla systemów bankowości maszynowej (agenci + autonomiczne workflow na szynach bankowych).',
   marketToday: {
     trackedInstitutions: 74,
     machineBankingPrograms: 118,
@@ -20,7 +20,7 @@ const snapshot = {
 const segments = [
   {
     id: 'bank-integrated',
-    title: 'A) Bank-Integrated Machine Systems',
+    title: 'A) Zintegrowane z bankiem Machine Systems',
     definition:
       'Machine systems operating inside existing Polish banking controls (approval flows, AML/KYC checks, treasury policy layers).',
     statusToday: {
@@ -40,9 +40,9 @@ const segments = [
   },
   {
     id: 'machine-native',
-    title: 'B) Machine-Native Banking Rails',
+    title: 'B) Natywne maszynowo Banking Rails',
     definition:
-      'Machine-first financial systems using API banking, virtual accounts, programmable payouts, and autonomous treasury logic.',
+      'Systemy finansowe machine-first wykorzystujące API bankowe, rachunki wirtualne, programowalne wypłaty i autonomiczną logikę treasury.',
     statusToday: {
       participants: 40,
       growth3m: '+39%',
@@ -65,8 +65,8 @@ const incomeStreams = [
     key: 'bank-ops-setup',
     color: '#22d3ee',
     name: 'Machine Banking Ops Setup (Enterprise)',
-    segment: 'Bank-Integrated',
-    marketPotential: 'High (near-term)',
+    segment: 'Zintegrowane z bankiem',
+    marketPotential: 'Wysoki (krótki termin)',
     channel: 'Direct enterprise sales + partner co-sell',
     expectedReturnPer100: { downside: 130, base: 270, upside: 520 },
     baseMonthly: [2600, 3300, 4200, 5200, 6100, 7000, 7900, 8800, 9800, 10900],
@@ -76,8 +76,8 @@ const incomeStreams = [
     key: 'reconciliation-automation',
     color: '#a78bfa',
     name: 'Reconciliation Automation Package',
-    segment: 'Bank-Integrated',
-    marketPotential: 'High (repeatable)',
+    segment: 'Zintegrowane z bankiem',
+    marketPotential: 'Wysoki (powtarzalny)',
     channel: 'CFO/referral-driven',
     expectedReturnPer100: { downside: 110, base: 230, upside: 460 },
     baseMonthly: [1400, 1800, 2400, 3000, 3600, 4300, 5000, 5700, 6500, 7400],
@@ -88,7 +88,7 @@ const incomeStreams = [
     color: '#34d399',
     name: 'AML / Risk Rule Layer as Service',
     segment: 'Both',
-    marketPotential: 'Medium-High',
+    marketPotential: 'Średnio-wysoki',
     channel: 'Compliance partners + fintech channels',
     expectedReturnPer100: { downside: 90, base: 210, upside: 420 },
     baseMonthly: [1000, 1300, 1700, 2200, 2800, 3400, 4000, 4700, 5400, 6200],
@@ -98,8 +98,8 @@ const incomeStreams = [
     key: 'treasury-agent-retainer',
     color: '#f59e0b',
     name: 'Treasury Machine Agent Retainer',
-    segment: 'Machine-Native',
-    marketPotential: 'Very High (high-ticket)',
+    segment: 'Natywne maszynowo',
+    marketPotential: 'Bardzo wysoki (high-ticket)',
     channel: 'Founder network + fintech partnerships',
     expectedReturnPer100: { downside: 150, base: 330, upside: 760 },
     baseMonthly: [1800, 2600, 3700, 5000, 6400, 7900, 9400, 11100, 12900, 14900],
@@ -110,7 +110,7 @@ const incomeStreams = [
     color: '#f472b6',
     name: 'API Banking Referral Brokerage',
     segment: 'Both',
-    marketPotential: 'Medium-High',
+    marketPotential: 'Średnio-wysoki',
     channel: 'Ecosystem intros + implementation partners',
     expectedReturnPer100: { downside: 70, base: 190, upside: 610 },
     baseMonthly: [700, 1000, 1400, 1900, 2500, 3200, 4000, 4900, 5900, 7000],
@@ -120,7 +120,7 @@ const incomeStreams = [
     key: 'audit-readiness',
     color: '#60a5fa',
     name: 'Audit Readiness + Control Evidence',
-    segment: 'Bank-Integrated',
+    segment: 'Zintegrowane z bankiem',
     marketPotential: 'High',
     channel: 'Audit firms + direct compliance teams',
     expectedReturnPer100: { downside: 120, base: 250, upside: 490 },
@@ -142,17 +142,17 @@ const incomeStreams = [
 
 const statusBands = [
   {
-    name: 'Controlled',
+    name: 'Kontrolowany',
     meaning: 'Hard approval gates, policy constraints, and auditability by design',
     whyItMatters: 'Essential for regulated banking deployments',
   },
   {
-    name: 'Hybrid',
+    name: 'Hybrydowy',
     meaning: 'Autonomous where low-risk, human escalation on threshold events',
     whyItMatters: 'Balances speed with control requirements',
   },
   {
-    name: 'Free',
+    name: 'Wolny',
     meaning: 'Broader autonomous execution with limited intervention points',
     whyItMatters: 'Fast innovation, higher supervisory risk',
   },
@@ -161,13 +161,13 @@ const statusBands = [
 const scenarioMultipliers = { downside: 0.62, base: 1, upside: 1.75 };
 
 export default function Home() {
-  const [roiBase, setRoiBase] = useState(1000);
-  const [segmentFilter, setSegmentFilter] = useState('All');
+  const [roiBazowy, setRoiBazowy] = useState(1000);
+  const [segmentFilter, setSegmentFilter] = useState('Wszystkie');
   const [scenario, setScenario] = useState('base');
   const [visibleStreams, setVisibleStreams] = useState(() => Object.fromEntries(incomeStreams.map((s) => [s.key, true])));
 
   const filteredIncomeStreams = useMemo(() => {
-    const bySegment = segmentFilter === 'All'
+    const bySegment = segmentFilter === 'Wszystkie'
       ? incomeStreams
       : incomeStreams.filter((x) => x.segment === segmentFilter || x.segment === 'Both');
     return bySegment.filter((x) => visibleStreams[x.key]);
@@ -200,27 +200,27 @@ export default function Home() {
         <div style={styles.brandRow}>
           <img src="/klos-logo.png" alt="KŁOS" style={styles.logo} />
           <div>
-            <h1 style={{ margin: 0, fontSize: 36 }}>KŁOS • Poland Machine Banking Dashboard</h1>
-            <p style={styles.sub}>Market analysis for machine-banking systems: revenue streams, timeline, and segment growth.</p>
-            <p style={styles.dim}>Snapshot: {snapshot.asOf} • {snapshot.note}</p>
+            <h1 style={{ margin: 0, fontSize: 36 }}>KŁOS • Polski Dashboard Bankowości Maszynowej</h1>
+            <p style={styles.sub}>Analiza rynku systemów bankowości maszynowej: strumienie przychodów, oś czasu i wzrost segmentów.</p>
+            <p style={styles.dim}>Stan na: {snapshot.asOf} • {snapshot.note}</p>
           </div>
         </div>
       </header>
 
       <section style={styles.kpiRow}>
-        <Kpi label="Tracked Institutions" value={fmt(snapshot.marketToday.trackedInstitutions)} accent="#60a5fa" />
-        <Kpi label="Machine Programs" value={fmt(snapshot.marketToday.machineBankingPrograms)} accent="#22d3ee" />
-        <Kpi label="Active Pilots" value={fmt(snapshot.marketToday.activePilots)} accent="#a78bfa" />
-        <Kpi label="Controlled Share" value={`${snapshot.marketToday.controlledSharePct}%`} accent="#34d399" />
-        <Kpi label="Autonomous Share" value={`${snapshot.marketToday.autonomousSharePct}%`} accent="#f472b6" />
+        <Kpi label="Monitorowane instytucje" value={fmt(snapshot.marketToday.trackedInstitutions)} accent="#60a5fa" />
+        <Kpi label="Programy maszynowe" value={fmt(snapshot.marketToday.machineBankingPrograms)} accent="#22d3ee" />
+        <Kpi label="Aktywne pilotaże" value={fmt(snapshot.marketToday.activePilots)} accent="#a78bfa" />
+        <Kpi label="Udział kontrolowany" value={`${snapshot.marketToday.controlledSharePct}%`} accent="#34d399" />
+        <Kpi label="Udział autonomiczny" value={`${snapshot.marketToday.autonomousSharePct}%`} accent="#f472b6" />
       </section>
 
       <section style={styles.cardGlow}>
-        <h2 style={styles.h2}>12-Month Growth Scenarios (Poland)</h2>
+        <h2 style={styles.h2}>Scenariusze wzrostu na 12 miesięcy (Polska)</h2>
         <div style={styles.scenarioRow}>
-          <ScenarioPill name="Bear" value={pct(snapshot.growth12m.bear)} color="#fda4af" />
-          <ScenarioPill name="Base" value={pct(snapshot.growth12m.base)} color="#93c5fd" />
-          <ScenarioPill name="Bull" value={pct(snapshot.growth12m.bull)} color="#86efac" />
+          <ScenarioPill name="Niedźwiedzi" value={pct(snapshot.growth12m.bear)} color="#fda4af" />
+          <ScenarioPill name="Bazowy" value={pct(snapshot.growth12m.base)} color="#93c5fd" />
+          <ScenarioPill name="Byczy" value={pct(snapshot.growth12m.bull)} color="#86efac" />
         </div>
       </section>
 
@@ -231,7 +231,7 @@ export default function Home() {
       </section>
 
       <section style={styles.cardGlow}>
-        <h2 style={styles.h2}>Status Model (Clear Separation)</h2>
+        <h2 style={styles.h2}>Model statusów (jasny podział)</h2>
         <div style={styles.statusCardGrid}>
           {statusBands.map((r) => (
             <div key={r.name} style={styles.statusCard}>
@@ -245,15 +245,15 @@ export default function Home() {
 
       <section style={styles.card}>
         <div style={styles.toolbar}>
-          <h2 style={{ ...styles.h2, margin: 0 }}>Income Streams (ROI)</h2>
+          <h2 style={{ ...styles.h2, margin: 0 }}>Strumienie przychodów (ROI)</h2>
           <div style={styles.toolbarGroup}>
-            <span style={styles.controlLabel}>ROI Basis:</span>
-            <button style={roiBase === 100 ? styles.btnActive : styles.btn} onClick={() => setRoiBase(100)}>€100</button>
-            <button style={roiBase === 1000 ? styles.btnActive : styles.btn} onClick={() => setRoiBase(1000)}>€1.000</button>
+            <span style={styles.controlLabel}>Baza ROI:</span>
+            <button style={roiBazowy === 100 ? styles.btnActive : styles.btn} onClick={() => setRoiBazowy(100)}>€100</button>
+            <button style={roiBazowy === 1000 ? styles.btnActive : styles.btn} onClick={() => setRoiBazowy(1000)}>€1.000</button>
           </div>
           <div style={styles.toolbarGroup}>
             <span style={styles.controlLabel}>Segment:</span>
-            {['All', 'Bank-Integrated', 'Machine-Native'].map((f) => (
+            {['Wszystkie', 'Zintegrowane z bankiem', 'Natywne maszynowo'].map((f) => (
               <button key={f} style={segmentFilter === f ? styles.btnActive : styles.btn} onClick={() => setSegmentFilter(f)}>{f}</button>
             ))}
           </div>
@@ -263,17 +263,17 @@ export default function Home() {
           <table style={styles.table}>
             <thead>
               <tr>
-                <Th>Income Stream</Th>
+                <Th>Strumień przychodu</Th>
                 <Th>Segment</Th>
-                <Th>Market Potential</Th>
-                <Th>Sales Channel</Th>
-                <Th>Return per {eur(roiBase)} (Down/Base/Up)</Th>
-                <Th>Concrete Example</Th>
+                <Th>Potencjał rynkowy</Th>
+                <Th>Kanał sprzedaży</Th>
+                <Th>Zwrot na {eur(roiBazowy)} (Down/Bazowy/Up)</Th>
+                <Th>Konkretny przykład</Th>
               </tr>
             </thead>
             <tbody>
-              {incomeStreams.filter((r) => segmentFilter === 'All' || r.segment === segmentFilter || r.segment === 'Both').map((r) => {
-                const scaled = scaleReturns(r.expectedReturnPer100, roiBase / 100);
+              {incomeStreams.filter((r) => segmentFilter === 'Wszystkie' || r.segment === segmentFilter || r.segment === 'Both').map((r) => {
+                const scaled = scaleReturns(r.expectedReturnPer100, roiBazowy / 100);
                 return (
                   <tr key={r.key} style={!visibleStreams[r.key] ? styles.rowMuted : undefined}>
                     <Td>
@@ -299,9 +299,9 @@ export default function Home() {
 
       <section style={styles.cardGlow}>
         <div style={styles.toolbar}>
-          <h2 style={{ ...styles.h2, margin: 0 }}>Revenue Timeline (Mar 2026 → Dec 2026)</h2>
+          <h2 style={{ ...styles.h2, margin: 0 }}>Oś przychodów (marzec 2026 → grudzień 2026)</h2>
           <div style={styles.toolbarGroup}>
-            <span style={styles.controlLabel}>Scenario:</span>
+            <span style={styles.controlLabel}>Scenariusz:</span>
             {['downside', 'base', 'upside'].map((s) => (
               <button key={s} style={scenario === s ? styles.btnActive : styles.btn} onClick={() => setScenario(s)}>
                 {cap(s)}
@@ -311,15 +311,15 @@ export default function Home() {
         </div>
 
         <div style={styles.kpiRow3}>
-          <Kpi label="Cumulative Revenue" value={eur(totals.cumulative)} accent="#22d3ee" />
-          <Kpi label="Avg Monthly Revenue" value={eur(totals.avgMonthly)} accent="#a78bfa" />
-          <Kpi label="Dec 2026 Run-Rate" value={eur(totals.decRunRate)} accent="#34d399" />
+          <Kpi label="Przychód skumulowany" value={eur(totals.cumulative)} accent="#22d3ee" />
+          <Kpi label="Średni przychód miesięczny" value={eur(totals.avgMonthly)} accent="#a78bfa" />
+          <Kpi label="Run-rate grudzień 2026" value={eur(totals.decRunRate)} accent="#34d399" />
         </div>
 
         <LineChart series={chartSeries} months={months} />
       </section>
 
-      <footer style={styles.footer}>Designed as internal strategy cockpit for Poland machine-banking market planning.</footer>
+      <footer style={styles.footer}>Zaprojektowane jako wewnętrzny kokpit strategiczny do planowania rynku bankowości maszynowej w Polsce.</footer>
     </main>
   );
 }
@@ -338,41 +338,41 @@ function SegmentBox({ seg, tone }) {
 
       <div style={styles.segmentTopGrid}>
         <div style={styles.innerKpiRow}>
-          <MiniKpi label="Participants" value={fmt(seg.statusToday.participants)} />
-          <MiniKpi label="3M Growth" value={seg.statusToday.growth3m} />
+          <MiniKpi label="Uczestnicy" value={fmt(seg.statusToday.participants)} />
+          <MiniKpi label="Wzrost 3M" value={seg.statusToday.growth3m} />
         </div>
         <div style={styles.donutWrap}>
           <div style={{ ...styles.donut, background: donut }}>
             <div style={styles.donutInner}>{controlled}%</div>
           </div>
-          <div style={styles.donutLabel}>Controlled Core</div>
+          <div style={styles.donutLabel}>Rdzeń kontrolowany</div>
         </div>
       </div>
 
       <div style={styles.segmentBarWrap}>
-        <div style={styles.segmentLegend}>Status Mix</div>
+        <div style={styles.segmentLegend}>Miks statusów</div>
         <div style={styles.segmentBar}>
           <div style={{ ...styles.segmentPart, width: `${controlled}%`, background: bar[0] }} />
           <div style={{ ...styles.segmentPart, width: `${hybrid}%`, background: bar[1] }} />
           <div style={{ ...styles.segmentPart, width: `${free}%`, background: bar[2] }} />
         </div>
         <div style={styles.legendRow}>
-          <LegendDot color={bar[0]} text={`Controlled ${controlled}%`} />
-          <LegendDot color={bar[1]} text={`Hybrid ${hybrid}%`} />
-          <LegendDot color={bar[2]} text={`Free ${free}%`} />
+          <LegendDot color={bar[0]} text={`Kontrolowany ${controlled}%`} />
+          <LegendDot color={bar[1]} text={`Hybrydowy ${hybrid}%`} />
+          <LegendDot color={bar[2]} text={`Wolny ${free}%`} />
         </div>
       </div>
 
-      <h3 style={styles.h3}>Market Potential (12m)</h3>
+      <h3 style={styles.h3}>Potencjał rynkowy (12m)</h3>
       <ul style={styles.list}>
         <li>TAM estimate: {seg.marketPotential12m.tam}</li>
-        <li>Base growth: <b>{seg.marketPotential12m.baseGrowth}</b></li>
-        <li>Key driver: {seg.marketPotential12m.keyDriver}</li>
-        <li>Main risk: {seg.marketPotential12m.risk}</li>
+        <li>Wzrost bazowy: <b>{seg.marketPotential12m.baseGrowth}</b></li>
+        <li>Główny czynnik: {seg.marketPotential12m.keyDriver}</li>
+        <li>Główne ryzyko: {seg.marketPotential12m.risk}</li>
         <li>Strongest use cases: {seg.statusToday.strongestUseCases}</li>
       </ul>
 
-      <h3 style={styles.h3}>Sales Channels</h3>
+      <h3 style={styles.h3}>Kanał sprzedażys</h3>
       <div style={styles.tags}>{seg.salesChannels.map((c) => <span style={styles.tag} key={c}>{c}</span>)}</div>
     </article>
   );
